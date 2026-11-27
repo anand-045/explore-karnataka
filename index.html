@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Discover Karnataka's remarkable heritage, landscapes, coastlines and culture with Explore Karnataka." />
+  <meta name="theme-color" content="#f5f1e8" />
+  <title>Explore Karnataka — A Journey Through the Extraordinary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Explore Karnataka home">
+      <span class="brand-mark">EK</span>
+      <span>EXPLORE <b>KARNATAKA</b></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#destinations">Destinations</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#about">Our story</a>
+    </nav>
+    <a class="header-cta" href="#destinations">Start exploring <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-image" role="img" aria-label="Ancient stone architecture in Karnataka"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow light">A LAND OF MANY STORIES</p>
+          <h1>Find your own<br><em>Karnataka.</em></h1>
+          <p class="hero-copy">From ancient empires and quiet hill towns to wild rivers and endless coastlines — discover a state full of wonder.</p>
+          <a class="button button-light" href="#destinations">Discover the places <span>↓</span></a>
+        </div>
+        <div class="hero-map">
+          <img src="images/karnataka-district-map.png" alt="District map of Karnataka showing the state's districts" />
+          <span class="map-caption">A STATE OF MANY STORIES</span>
+        </div>
+      </div>
+      <div class="hero-caption"><span>15°20′N 75°42′E</span><span>THE MANY WORLDS OF KARNATAKA</span></div>
+    </section>
+
+    <section class="intro section-wrap" id="about">
+      <div class="section-kicker">01 / THE REGION</div>
+      <div class="intro-copy">
+        <p class="eyebrow">BEYOND THE EXPECTED</p>
+        <h2>One state.<br><em>Countless journeys.</em></h2>
+      </div>
+      <p class="intro-text">Karnataka is a meeting point of landscapes and legacies. Walk through the remains of powerful kingdoms, breathe in the Western Ghats, follow the Arabian Sea and discover the traditions that make every region distinct.</p>
+    </section>
+
+    <section class="destinations-section section-wrap" id="destinations">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">02 / THE DESTINATIONS</div>
+          <p class="eyebrow">CURATED FOR THE CURIOUS</p>
+          <h2>Places worth<br><em>getting lost in.</em></h2>
+        </div>
+        <p class="heading-note">A collection of Karnataka's memorable places — each with a story, a sense of place and a reason to stay a little longer.</p>
+      </div>
+
+      <div class="explore-controls">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search a destination..." aria-label="Search destinations" />
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="filter-list" id="filterList" aria-label="Filter destinations">
+          <button class="filter-chip active" data-filter="All">All places</button>
+          <button class="filter-chip" data-filter="Heritage">Heritage</button>
+          <button class="filter-chip" data-filter="Nature">Nature</button>
+          <button class="filter-chip" data-filter="Coastal">Coastal</button>
+          <button class="filter-chip" data-filter="Adventure">Adventure</button>
+        </div>
+      </div>
+
+      <div class="results-line"><span id="resultCount">12 destinations</span><span>DISCOVER AT YOUR OWN PACE</span></div>
+      <div class="destination-grid" id="destinationGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>No destinations found. Try another search or category.</p>
+    </section>
+
+    <section class="experience-band" id="experiences">
+      <div class="experience-image"></div>
+      <div class="experience-content">
+        <div class="section-kicker light">03 / FIND YOUR KIND OF JOURNEY</div>
+        <p class="eyebrow light">A DIFFERENT SIDE EVERY TIME</p>
+        <h2>Come for the views.<br><em>Stay for the stories.</em></h2>
+        <p>Trace temple carvings, wake up among coffee estates, follow forest trails or watch the sun sink into the Arabian Sea. Karnataka invites you to travel beyond a checklist.</p>
+        <a href="#destinations" class="text-link light-link">Explore all destinations <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="closing section-wrap">
+      <div class="section-kicker">04 / YOUR NEXT CHAPTER</div>
+      <p class="eyebrow">THE JOURNEY STARTS HERE</p>
+      <h2>There is more to<br><em>Karnataka than you know.</em></h2>
+      <a class="button button-dark" href="#destinations">Find a place to begin <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">EK</span><span>EXPLORE <b>KARNATAKA</b></span></a>
+    <p>A digital guide to the places, people and stories of Karnataka, India.</p>
+    <span class="copyright">© <span id="year"></span> EXPLORE KARNATAKA</span>
+  </footer>
+
+  <dialog class="destination-dialog" id="destinationDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close details">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+</body>
+</html>
