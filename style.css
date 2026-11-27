@@ -161,3 +161,499 @@ h1 em,h2 em { font-weight:500; color:#c7a879; }
   .dialog-image { height:220px; }
   .dialog-body { padding:25px; }
 }
+
+/* =========================================
+   EXPLORE KARNATAKA — RESPONSIVE UPGRADE
+   ========================================= */
+
+/* Clickable destination image */
+.image-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.image-open:focus-visible,
+.card-arrow:focus-visible,
+.card-links button:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.image-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 9px 12px;
+  background: rgba(32, 35, 30, .78);
+  color: white;
+  font-size: 8px;
+  letter-spacing: .13em;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: .25s ease;
+}
+
+.destination-card:hover .image-hint,
+.image-open:focus-visible .image-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.image-open:hover .card-image {
+  transform: scale(1.055);
+}
+
+/* Consistent card layout */
+.destination-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-links {
+  margin-top: auto;
+}
+
+.card-arrow,
+.card-links button {
+  cursor: pointer;
+}
+
+/* Dialog button appearance */
+.dialog-actions button.secondary {
+  padding: 13px 16px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Tablet improvements */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .site-header {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .main-nav {
+    gap: 20px;
+  }
+
+  .hero {
+    min-height: 600px;
+    height: 75vh;
+  }
+
+  .hero-inner {
+    padding: 0 6%;
+    grid-template-columns: 1fr .8fr;
+    gap: 3%;
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 7vw, 82px);
+  }
+
+  .hero-map {
+    width: min(100%, 280px);
+  }
+
+  .section-wrap {
+    width: 90%;
+  }
+
+  .destination-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
+
+  .card-image-wrap {
+    height: 230px;
+  }
+
+  .intro {
+    grid-template-columns: .45fr 1fr;
+    gap: 25px;
+  }
+
+  .intro-text {
+    grid-column: 2;
+    margin-top: 0;
+  }
+}
+
+/* Mobile improvements */
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .site-header {
+    height: 68px;
+    padding: 0 5%;
+  }
+
+  .brand {
+    font-size: 9px;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+
+  .main-nav {
+    top: 67px;
+    padding: 22px 7%;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, .07);
+  }
+
+  .main-nav a {
+    font-size: 13px;
+    padding: 5px 0;
+  }
+
+  /* Hero */
+  .hero {
+    height: auto;
+    min-height: 760px;
+  }
+
+  .hero-inner {
+    position: relative;
+    inset: auto;
+    min-height: 760px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 105px 7% 130px;
+    gap: 25px;
+  }
+
+  .hero-content {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(53px, 13vw, 72px);
+    line-height: 1;
+  }
+
+  .hero-copy {
+    max-width: 390px;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 22px 0 25px;
+  }
+
+  .hero-map {
+    position: relative;
+    inset: auto;
+    align-self: center;
+    width: min(65%, 230px);
+    margin: 0 auto;
+  }
+
+  .hero-map img {
+    max-height: 240px;
+    width: 100%;
+  }
+
+  .hero-caption {
+    left: 7%;
+    right: 7%;
+    bottom: 20px;
+    gap: 12px;
+    font-size: 7px;
+  }
+
+  .hero-caption span:last-child {
+    text-align: right;
+  }
+
+  /* Sections */
+  .section-wrap {
+    width: 88%;
+  }
+
+  .intro {
+    padding: 75px 0;
+    display: block;
+  }
+
+  .intro .section-kicker {
+    margin-bottom: 32px;
+  }
+
+  .intro h2,
+  .section-heading h2,
+  .closing h2 {
+    font-size: clamp(39px, 10vw, 53px);
+  }
+
+  .intro-text {
+    margin-top: 22px;
+    font-size: 13px;
+  }
+
+  .destinations-section {
+    padding: 75px 0 85px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .heading-note {
+    max-width: 100%;
+    margin-top: 20px;
+    font-size: 12px;
+  }
+
+  /* Search and filters */
+  .explore-controls {
+    margin-top: 32px;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .search-box {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 0;
+  }
+
+  .search-box input {
+    width: 100%;
+    min-width: 0;
+    font-size: 13px;
+  }
+
+  .search-box kbd {
+    display: none;
+  }
+
+  .filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-chip {
+    padding: 10px 13px;
+    font-size: 10px;
+  }
+
+  .results-line {
+    font-size: 8px;
+    gap: 10px;
+  }
+
+  .results-line span:last-child {
+    text-align: right;
+    font-size: 7px;
+  }
+
+  /* Destination cards */
+  .destination-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .card-image-wrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.35 / 1;
+  }
+
+  .card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .image-hint {
+    opacity: 1;
+    transform: none;
+    font-size: 7px;
+    padding: 8px 10px;
+  }
+
+  .card-title {
+    font-size: 27px;
+  }
+
+  .card-description {
+    min-height: 0;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .card-links {
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+  }
+
+  .card-links a,
+  .card-links button {
+    font-size: 8px;
+  }
+
+  /* Experience section */
+  .experience-band {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-image {
+    min-height: 270px;
+  }
+
+  .experience-content {
+    padding: 55px 8%;
+  }
+
+  .experience-content .eyebrow {
+    margin-top: 35px;
+  }
+
+  .experience-content h2 {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+
+  /* Closing and footer */
+  .closing {
+    padding: 85px 0;
+  }
+
+  .closing .section-kicker {
+    margin-bottom: 35px;
+  }
+
+  .site-footer {
+    padding: 32px 7%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .site-footer p {
+    line-height: 1.8;
+  }
+
+  /* Mobile story popup */
+  .destination-dialog {
+    width: 94vw;
+    max-width: 94vw;
+    max-height: 88dvh;
+    margin: auto;
+    overflow-y: auto;
+  }
+
+  .dialog-image {
+    height: 220px;
+    object-fit: cover;
+  }
+
+  .dialog-body {
+    padding: 24px 21px 27px;
+  }
+
+  .dialog-body h2 {
+    font-size: 34px;
+  }
+
+  .dialog-body p {
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .dialog-actions {
+    flex-direction: column;
+  }
+
+  .dialog-actions a,
+  .dialog-actions button {
+    text-align: center;
+    width: 100%;
+  }
+
+  .dialog-close {
+    position: sticky;
+    float: right;
+    top: 10px;
+    margin-bottom: -42px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .hero {
+    min-height: 720px;
+  }
+
+  .hero-inner {
+    min-height: 720px;
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .hero h1 {
+    font-size: 49px;
+  }
+
+  .section-wrap {
+    width: 90%;
+  }
+
+  .filter-chip {
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+
+  .card-links a,
+  .card-links button {
+    font-size: 7px;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
